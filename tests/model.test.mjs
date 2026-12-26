@@ -1,21 +1,19 @@
-import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
-});
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
-});
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
-});
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });
+import {test} from 'node:test';
+import {position,invite,choose,fresh,readChoice,pickStatus} from '../web/model.mjs';
+test('proportional coordinates are independent of screen width',()=>{
+ for(const width of [180,500,1100])assert.deepEqual(position(10+width*.25,20+30,{left:10,top:20,width,height:60}),{x:.25,y:.5});
+})
+test('fallback is distinct and selecting another item resets sold state',()=>{
+ const a=choose(fresh(),'primary',{x:.2,y:.8});
+ const b=choose(a,'backup',{x:.5,y:1});b.state='sold';
+ assert.match(pickStatus(b),/Look for B/);
+ assert.equal(choose(b,'primary',{x:0,y:.9}).state,'picking');
+ assert.throws(()=>readChoice({...b,qty:100}));
+ assert.throws(()=>readChoice({...b,primary:{x:.4,y:NaN}}));
+ assert.throws(()=>readChoice({...b,note:'X'.repeat(91)}))
+})
+test('only complete invitation fragments accepted',()=>{
+ const hash='#pick=1798250000000-'+'a'.repeat(32)+'.'+'1'.repeat(64);
+ assert(invite(hash));assert(!invite(hash+'-'));assert(!invite(hash.slice(1)))
+})

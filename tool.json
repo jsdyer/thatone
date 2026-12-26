@@ -1,16 +1,26 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "thatone",
+  "title": "That One",
+  "description": "Mark the exact item in a photo, pick a backup and send your choice to someone else.",
+  "category": "projects",
+  "tags": [
+    "photo",
+    "choose",
+    "two phones",
+    "groceries",
+    "mark",
+    "shopping",
+    "annotations",
+    "sharing",
+    "pair"
+  ],
+  "icon": "messages-square",
+  "url": "/thatone/",
+  "source": "https://github.com/jsdyer/thatone",
   "hosting": "project",
   "access": "browser",
   "data_info": {
     "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "detail": "Mark a picture on this device. An optional two-person session sends a reduced photo and selections through a relay."
   }
 }

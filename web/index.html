@@ -1,40 +1,36 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
+<html lang="en-CA" data-theme="pantry">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
-</head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}"><meta name="referrer" content="no-referrer">
+<title>Choose an item together on a shared photo · CoolCode</title>
+<link rel="stylesheet" href="./style.css"><link rel="icon" href="./pin.svg">
+<script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}
+</head><body data-tool-id="{{TOOL_ID}}">
+<header><a href="https://coolcode.ca/">← CoolCode.ca</a><span>Make &amp; Test</span><a href="{{SOURCE_URL}}">Code &amp; setup ↗</a></header>
+<main>
+<section class="heading"><h1>{{TITLE}}<i>.</i></h1><div><p>{{DESCRIPTION}}</p>{{COMMITMENTS}}</div></section>
+<noscript>Enable JavaScript to open a photo, mark the first choice and export a picture. You can work locally without inviting anyone.</noscript>
+<section class="invite" id="invitation" hidden><h2>Someone wants your pick</h2><p>Join to see their photo and share your marks and note. The invitation works for up to 15 minutes. Keep the link private.</p><button id="join">Join the photo</button> <button id="cancel">No thanks</button></section>
+<div class="board">
+<section class="left"><div class="bar"><b id="caption">Practice shelf</b><div><button id="example" class="text">Reset sample</button><button id="choose">Open photo</button><input type="file" id="file" accept="image/jpeg,image/png,image/webp" hidden></div></div>
+<canvas id="shelf" width="1152" height="824" tabindex="0" aria-label="Select an item with a tap, or move with the arrow keys and press Enter"></canvas>
+<div class="bar"><span>Tap the picture or use arrows and Enter.</span><button id="clear" class="text">Clear pins</button></div>
+</section>
+<section class="controls"><div class="part"><div class="label">01 &nbsp; Choose an item</div>
+<div class="buttons"><button id="primary" aria-pressed="true"><b>A</b> First pick</button><button id="backup" aria-pressed="false"><b>B</b> Backup</button></div>
+<div class="bar"><label for="qty">How many?</label><div class="step"><button id="minus" aria-label="One fewer">−</button><input type="number" value="1" min="1" max="99" id="qty"><button id="plus" aria-label="One more">+</button></div></div>
+<label for="note">Short note</label><input id="note" type="text" maxlength="90" placeholder="Small jar, please" autocomplete="off">
+<p id="status" role="status"></p><div class="buttons"><button id="sold">Sold out</button><button id="got">Got it</button></div>
+</div>
+<div class="part"><div class="label">02 &nbsp; Keep or share</div>
+<button class="save" id="save">Save marked picture ↓</button>
+<div id="live"><button class="live" id="create">Invite someone live</button><p id="net" aria-live="polite">Stay on this page when you invite someone.</p>
+<div id="linkbox" hidden><label for="link">Private invitation</label><input type="text" readonly id="link"><div class="buttons"><button id="copy">Copy link</button><button id="share">Share link</button></div></div>
+<button id="end" hidden>End session</button></div>
+</div></section>
+</div>
+<section class="bottom"><details open><summary>What gets shared?</summary><p>Opening and marking a photo works locally. An invitation connects to a Cloudflare relay. When a second person joins, your browser sends a reduced JPEG through the relay, encrypted using a key in the invitation. Marks, quantity and notes update on both screens. Anyone with the link could be your guest. Share it privately. The app keeps no server photo archive. Both people can save copies.</p></details>
+<details><summary>How to try it</summary><p>Tap a jar and set a quantity. Switch to Backup, tap a different jar and choose Sold out. The backup takes priority. Export the result, or open a photo and invite a friend. Select a photo before starting a session. To change photos, end the session first. A disconnect ends live updates. A downloaded picture works in any messenger.</p><p>Try <a href="https://coolcode.ca/photolab/">Photo Lab</a> for local image editing or <a href="https://coolcode.ca/printproof/">Print Proof</a> for photo printing.</p></details></section>
+<!-- common-use-links -->
+</main><footer><span>By Jeffrey Dyer</span>{{ISSUE_LINK}}</footer></body></html>
